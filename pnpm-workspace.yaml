@@ -2,3 +2,4 @@ onlyBuiltDependencies:
   - '@scarf/scarf'
   - '@swc/core'
   - esbuild
+  - gc-stats

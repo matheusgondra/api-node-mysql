@@ -5,6 +5,7 @@ import { pinoHttp } from "pino-http";
 import { logger } from "../utils/logger.js";
 import { serve, setup } from "swagger-ui-express";
 import { swaggerDocument } from "./swagger/index.js";
+import prometheusMiddleware from "express-prometheus-middleware";
 
 export default () => {
    const app = express();
@@ -12,6 +13,10 @@ export default () => {
    app.use(
       express.json(),
       pinoHttp({ logger }),
+      prometheusMiddleware({
+         collectGCMetrics: true,
+         metricsApp: app
+      }),
       ...routes,
       cors(),
    );
